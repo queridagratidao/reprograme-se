@@ -296,7 +296,7 @@ function renderFim() {
         <h2>Quer um direcional mais aprofundado?</h2>
         <p>O RM-IA foi alimentado com os conhecimentos da Amanda e entrega um direcional para você refletir e começar. Se você quiser que a Amanda olhe o seu caso pessoalmente, aplique para a consultoria ou a mentoria. É uma aplicação prévia: ela entra em contato para uma conversa 1 a 1 e, depois disso, envia o link de pagamento.</p>
         <ul class="lista-check">
-          <li><strong>Consultoria:</strong> sessões pontuais ou em pacote. Em média R$ 197 por sessão, com condição especial a partir de 5 sessões.</li>
+          <li><strong>Consultoria:</strong> sessões pontuais ou em pacote. Em média R$ 197 por sessão, em até 12 vezes, com condição especial a partir de 5 sessões.</li>
           <li><strong>Mentoria:</strong> acompanhamento de 6 meses a 1 ano, com um encontro por mês. R$ 5.000, em até 12 vezes.</li>
         </ul>
         <div id="formAplicar" style="margin-top:16px">
@@ -714,7 +714,7 @@ async function montarPDF() {
   sub("Um direcional mais aprofundado");
   par("Quer que a Amanda olhe o seu caso pessoalmente? Escolha o formato que faz mais sentido:");
   par("Consultoria", { negrito: true, depois: 1 });
-  itens(["Sessões pontuais ou em pacote.", "A Amanda entende o seu cenário, monta o plano de ação e você executa.", "Em média R$ 197 por sessão.", "Condição especial a partir de 5 sessões."]);
+  itens(["Sessões pontuais ou em pacote.", "A Amanda entende o seu cenário, monta o plano de ação e você executa.", "Em média R$ 197 por sessão, em até 12 vezes.", "Condição especial a partir de 5 sessões."]);
   par("Mentoria", { negrito: true, depois: 1 });
   itens(["Acompanhamento de 6 meses a 1 ano.", "Um encontro por mês para ver o que evoluiu.", "R$ 5.000, em até 12 vezes."]);
   par("A aplicação é prévia: a Amanda entra em contato para uma conversa 1 a 1 e só depois envia o link de pagamento.", { italico: true, cor: COR.ouroEsc });
