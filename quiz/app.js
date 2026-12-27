@@ -13,7 +13,7 @@ const LINKS_FINAIS = [
   ["Instagram @queridagratidaoyoga", "https://www.instagram.com/queridagratidaoyoga/"],
   ["YouTube: meditação toda semana", ""],
   ["Canal de transmissão no Instagram", ""],
-  ["Grupo no Telegram", ""]
+  ["Grupo no Telegram", "https://t.me/+dKvCmNxFBRzjNWWl"]
 ];
 
 let A = {};      // respostas
