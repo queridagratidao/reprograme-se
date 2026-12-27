@@ -467,7 +467,7 @@ async function montarPDF() {
   function titulo(txt, num) {
     if (y > 26) y += 6;
     garantir(26);
-    if (num) { doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...COR.ouroEsc); doc.text(num, MX, y); y += 6; }
+    if (num) { doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...COR.ouroEsc); doc.text(num, MX, y); y += 10; }
     doc.setFont("helvetica", "bold"); doc.setTextColor(...COR.marrom);
     const l = linhas(txt, 18); doc.text(l, MX, y); y += l.length * 7.5 + 2;
     doc.setDrawColor(...COR.ouro); doc.setLineWidth(0.4); doc.line(MX, y, MX + 30, y); y += 7;
