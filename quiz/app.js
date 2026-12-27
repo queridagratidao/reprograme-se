@@ -456,6 +456,7 @@ async function montarPDF() {
   const linhas = (txt, size, w) => { doc.setFontSize(size); return doc.splitTextToSize(limpar(txt), w || LW); };
 
   function titulo(txt, num) {
+    if (y > 26) y += 6;
     garantir(26);
     if (num) { doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...COR.ouroEsc); doc.text(num, MX, y); y += 6; }
     doc.setFont("helvetica", "bold"); doc.setTextColor(...COR.marrom);
@@ -463,6 +464,7 @@ async function montarPDF() {
     doc.setDrawColor(...COR.ouro); doc.setLineWidth(0.4); doc.line(MX, y, MX + 30, y); y += 7;
   }
   function sub(txt) {
+    if (y > 26) y += 2.5;
     garantir(22); doc.setFont("helvetica", "bold"); doc.setTextColor(...COR.marrom);
     const l = linhas(txt, 12.5); doc.text(l, MX, y); y += l.length * 5.6 + 1.5;
   }
@@ -500,6 +502,7 @@ async function montarPDF() {
     const l = linhas(txt, 10.5, LW - 12);
     const lt = tituloCx ? linhas(tituloCx, 10.5, LW - 12) : [];
     const h = l.length * 4.95 + lt.length * 5 + 10;
+    if (y > 26) y += 3;
     garantir(h + 3);
     doc.setFontSize(10.5);
     doc.setFillColor(...fill);
@@ -509,7 +512,17 @@ async function montarPDF() {
     if (lt.length) { doc.setFont("helvetica", "bold"); doc.setTextColor(...(tipo === "marrom" ? [240, 207, 158] : COR.ouroEsc)); doc.text(lt, MX + 6, yy); yy += lt.length * 5; }
     doc.setFont("helvetica", tipo === "marrom" ? "italic" : "normal"); doc.setTextColor(...cor);
     doc.text(l, MX + 6, yy);
-    y += h + 5;
+    y += h + 8;
+  }
+  function botao(txt, url) {
+    const bw = Math.min(LW, doc.getTextWidth ? 0 : 0) || 120, bh = 12, bx = (W - bw) / 2;
+    if (y > 26) y += 2;
+    garantir(bh + 6);
+    doc.setFillColor(...COR.marrom); doc.roundedRect(bx, y, bw, bh, 6, 6, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...COR.creme);
+    doc.text(limpar(txt), W / 2, y + 7.6, { align: "center" });
+    doc.link(bx, y, bw, bh, { url });
+    y += bh + 8;
   }
 
   /* CAPA */
@@ -658,7 +671,9 @@ async function montarPDF() {
     sub("Nas suas palavras");
     rotulo("Em 3 meses", A.h3); rotulo("Em 1 ano", A.h12); rotulo("Em 5 anos", A.h60);
   }
+  garantir(66);
   caixa("O primeiro passo são os 3 meses. Para um direcional mais aprofundado, você pode aplicar para a consultoria ou a mentoria da Amanda. Nos casos que precisarem, procure ajuda profissional e médica.", "bege");
+  botao("Aplicar para consultoria ou mentoria", LINK_APLICAR);
 
   /* 6. AFIRMAÇÕES */
   novaPagina();
@@ -671,7 +686,9 @@ async function montarPDF() {
   itens([...afs].slice(0, 18));
   caixa("Grave um áudio com a sua voz lendo estas afirmações, com calma, e escute todos os dias, antes de dormir. A aula do módulo O Criador ensina como montar o seu áudio de reprogramação.", "branco", "Como usar");
   par("Por que antes de dormir: na visão da hipnose, é quando estamos mais receptivas e receptivos. A ciência descreve essa transição para o sono (estado hipnagógico) como um momento de maior sugestionabilidade, mas ainda há pouco estudo sobre o efeito das afirmações.", { size: 9.5, cor: COR.ouroEsc });
-  caixa("Prefere receber pronto, com filtros e música de fundo? Peça a sua reprogramação mental personalizada, feita pela Amanda a partir destas afirmações. É opcional e pago à parte. Acesse: " + LINK_AUDIO, "bege", "Quer o seu áudio pronto?");
+  garantir(66);
+  caixa("Prefere receber pronto, com filtros e música de fundo? Peça a sua reprogramação mental personalizada, feita pela Amanda a partir destas afirmações. É opcional e pago à parte.", "bege", "Quer o seu áudio pronto?");
+  botao("Quero o meu áudio pronto", LINK_AUDIO);
 
   /* 7. QUEM PODE AJUDAR */
   novaPagina();
@@ -682,9 +699,17 @@ async function montarPDF() {
   if (A.pd_risco || R.M.has("desanimo") || R.M.has("vicios")) caixa(CONTATOS[A.pais || "outro"].join(" "), "marrom", "Contatos de apoio");
 
   /* 8. PRÓXIMOS PASSOS */
+  garantir(50);
   sub("Seus próximos passos");
   itens(["Escolha um único foco para os próximos 7 dias.", "Defina o passo pequeno de hoje, com horário e lugar.", "Ajuste o ambiente para facilitar esse passo.", "Registre a prova do dia.", "No fim dos 7 dias, revise sem cobrança: o que repetiu, o que aprendeu e qual é o próximo passo possível."]);
-  caixa("Quer que a Amanda olhe o seu caso pessoalmente? Aplique para a consultoria (em média R$ 197 por sessão, com condição especial a partir de 5 sessões) ou para a mentoria (6 meses a 1 ano, um encontro por mês, R$ 5.000 em até 12 vezes). A aplicação é prévia: a Amanda entra em contato para uma conversa 1 a 1. Aplique em: " + LINK_APLICAR, "bege", "Um direcional mais aprofundado");
+  sub("Um direcional mais aprofundado");
+  par("Quer que a Amanda olhe o seu caso pessoalmente? Escolha o formato que faz mais sentido:");
+  par("Consultoria", { negrito: true, depois: 1 });
+  itens(["Sessões pontuais ou em pacote.", "A Amanda entende o seu cenário, monta o plano de ação e você executa.", "Em média R$ 197 por sessão.", "Condição especial a partir de 5 sessões."]);
+  par("Mentoria", { negrito: true, depois: 1 });
+  itens(["Acompanhamento de 6 meses a 1 ano.", "Um encontro por mês para ver o que evoluiu.", "R$ 5.000, em até 12 vezes."]);
+  par("A aplicação é prévia: a Amanda entra em contato para uma conversa 1 a 1 e só depois envia o link de pagamento.", { italico: true, cor: COR.ouroEsc });
+  botao("Aplicar para consultoria ou mentoria", LINK_APLICAR);
   caixa("Plano bom não cobra perfeição. Plano bom mostra o próximo passo possível.", "marrom");
 
   /* rodapé com número das páginas */
