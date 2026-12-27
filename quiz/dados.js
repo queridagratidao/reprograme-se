@@ -178,7 +178,7 @@ const PADROES = [
     "Antes de buscar alguém, perguntar: 'o que eu estou sentindo agora?'", "Escrever 3 qualidades suas que não dependem de ninguém e reler toda semana.",
     "Eu sou inteira ou inteiro comigo.", "Psicólogo.", "Ciência (validação externa e autoestima)."),
   P("diminuir_outros", "emocional", "Às vezes trato alguém com desdém ou corrijo os outros para mostrar que sei mais.", "Diminuir os outros para se sentir maior",
-    "Talvez seja um jeito de proteger uma insegurança: quando o outro parece menor, a gente se sente menos ameaçada.",
+    "Talvez seja um jeito de proteger uma insegurança: quando o outro parece menor, você se sente menos ameaçada ou ameaçado.",
     "Se eu não estiver acima, vou ficar abaixo.",
     "sensação de poder e não mostrar fragilidade.",
     "Reparar em uma qualidade de cada pessoa com quem falar hoje.", "Agradecer pelo nome quem te atende, todos os dias.",
