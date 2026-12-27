@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sua reprogramação mental personalizada · Reprogr(AME-SE)</title>
+<link rel="icon" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../paginas.css">
+</head>
+<body>
+<header><img src="../logo-claro.png" alt="Reprogr(AME-SE)"></header>
+<main>
+  <p class="etapa">Opcional · pago à parte</p>
+  <h1>Sua reprogramação mental <em>pronta para ouvir</em></h1>
+  <div class="intro">
+    <p>No seu Mapa de Reprogramação tem uma lista de afirmações feita a partir das suas respostas. Você pode gravar o áudio com a sua voz, e a aula do módulo O Criador ensina como.</p>
+    <p>Se preferir receber tudo pronto, a Amanda cria o seu áudio de reprogramação mental a partir das suas afirmações, com filtros e música de fundo, para você escutar todos os dias antes de dormir.</p>
+  </div>
+
+  <div class="cartao">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li>Você faz o pagamento pela Hotmart.</li>
+      <li>Na página seguinte, você envia o PDF do seu Mapa, que já tem as suas afirmações.</li>
+      <li>Você recebe um e-mail confirmando o seu pedido.</li>
+      <li>A Amanda cria o seu áudio e envia para o seu e-mail.</li>
+    </ol>
+    <p><strong>Prazo:</strong> depois do pagamento e da confirmação do pedido, você recebe o seu áudio por e-mail em até 7 dias úteis.</p>
+  </div>
+
+  <div class="cartao" style="text-align:center">
+    <p style="font-family:'Lora',serif;font-size:30px;font-weight:600;margin-bottom:6px">R$ 37</p>
+    <p class="nota" style="margin-bottom:16px">Pagamento único. Não está incluído no curso.</p>
+    <a class="btn ouro" id="checkout" href="LINK_CHECKOUT_AUDIO_37">Quero o meu áudio pronto</a>
+  </div>
+
+  <div class="frase">Você não muda num dia de intensidade. Você muda no que repete todos os dias.</div>
+  <p class="nota">Lembrete: o áudio é uma ferramenta de prática diária e autoconhecimento. Não substitui acompanhamento psicológico ou médico.</p>
+</main>
+<footer>Reprogr(AME-SE) · Querida Gratidão, por Amanda Moraes</footer>
+<script>
+  const a = document.getElementById("checkout");
+  if (a.getAttribute("href").startsWith("LINK_")) { a.href = "#"; a.addEventListener("click", e => { e.preventDefault(); alert("O link de pagamento será liberado em breve."); }); }
+</script>
+</body>
+</html>

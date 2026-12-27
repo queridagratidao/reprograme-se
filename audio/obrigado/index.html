@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envie o seu Mapa · Áudio personalizado · Reprogr(AME-SE)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../paginas.css">
+</head>
+<body>
+<header><img src="../../logo-claro.png" alt="Reprogr(AME-SE)"></header>
+<main>
+  <p class="etapa">Pagamento recebido</p>
+  <h1>Obrigada! Agora, <em>envie o seu Mapa</em></h1>
+  <div class="intro"><p>Falta só um passo para a Amanda criar o seu áudio de reprogramação mental.</p></div>
+
+  <div class="cartao">
+    <h2>Passo a passo</h2>
+    <ol class="passos">
+      <li>Preencha o seu nome e o mesmo e-mail que você usou na compra da Hotmart.</li>
+      <li>Anexe o PDF do seu Mapa de Reprogramação (o arquivo que você baixou no quiz).</li>
+      <li>Clique em enviar. Você recebe um e-mail confirmando o pedido.</li>
+      <li>Em até 7 dias úteis a partir dessa confirmação, o seu áudio chega no seu e-mail.</li>
+    </ol>
+  </div>
+
+  <div class="cartao" id="formBox">
+    <form id="form">
+      <div class="campo"><label class="rot" for="nome">Nome</label><input type="text" id="nome" required></div>
+      <div class="campo"><label class="rot" for="email">E-mail da compra</label><input type="email" id="email" required></div>
+      <div class="campo"><label class="rot" for="whatsapp">WhatsApp com DDD (opcional)</label><input type="tel" id="whatsapp"></div>
+      <div class="campo"><label class="rot" for="pdf">PDF do seu Mapa</label><input type="file" id="pdf" accept="application/pdf" required></div>
+      <div class="campo"><label class="rot" for="obs">Alguma preferência para o áudio? (opcional)</label><textarea id="obs" placeholder="Ex.: música mais calma, ou uma afirmação que você quer incluir."></textarea></div>
+      <label class="op" style="margin-bottom:16px"><input type="checkbox" id="consent" required><span class="nota">Autorizo o envio do meu Mapa para a Amanda Moraes criar o meu áudio. O arquivo fica guardado de forma privada e é usado só para isso.</span></label>
+      <button class="btn" type="submit" id="btn">Enviar o meu Mapa</button>
+      <p class="erro" id="erro"></p>
+    </form>
+  </div>
+  <div class="ok" id="ok"><h2>Pedido recebido!</h2><p>Enviamos um e-mail de confirmação para você. O seu áudio chega em até 7 dias úteis a partir dessa confirmação. Se não encontrar o e-mail, olhe a caixa de spam.</p></div>
+</main>
+<footer>Reprogr(AME-SE) · Querida Gratidão, por Amanda Moraes</footer>
+<script>
+const SCRIPT_URL = ""; // mesma URL do Apps Script do quiz
+const MAX = 15 * 1024 * 1024;
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = document.getElementById("erro"); erro.textContent = "";
+  const arq = document.getElementById("pdf").files[0];
+  if (!arq || arq.type !== "application/pdf") { erro.textContent = "Anexe o PDF do seu Mapa."; return; }
+  if (arq.size > MAX) { erro.textContent = "O arquivo está grande demais (máximo 15 MB)."; return; }
+  const btn = document.getElementById("btn"); btn.disabled = true; btn.textContent = "Enviando...";
+  const base64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.readAsDataURL(arq); });
+  const v = id => document.getElementById(id).value.trim();
+  const d = { tipo: "audio", nome: v("nome"), email: v("email"), whatsapp: v("whatsapp"), obs: v("obs"), arquivo: arq.name, pdf: base64 };
+  try {
+    if (!SCRIPT_URL) throw new Error("sem script");
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("ok").style.display = "block";
+  } catch (err) {
+    erro.textContent = "Não foi possível enviar agora. Tente novamente em alguns minutos.";
+    btn.disabled = false; btn.textContent = "Enviar o meu Mapa";
+  }
+});
+</script>
+</body>
+</html>

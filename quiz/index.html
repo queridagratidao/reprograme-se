@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM-IA · Mapa de Reprogramação · Reprogr(AME-SE)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marrom:#3A2A1A; --creme:#F5EFE4; --bege:#E9DEC9; --ouro:#C69C63; --ouro-esc:#9A743F;
+  --branco:#FFFDF9; --linha:#D8C3A5; --suave:#6B5A4A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--creme);color:var(--marrom);font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.6;min-height:100vh}
+header{background:var(--marrom);padding:18px 20px;text-align:center}
+header img{height:64px;width:auto}
+.barra{height:6px;background:var(--bege)}
+.barra span{display:block;height:100%;width:0;background:var(--ouro);transition:width .35s}
+main{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+.etapa{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-esc);font-weight:700;margin-bottom:6px}
+h1{font-family:'Lora',serif;font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.2;margin-bottom:12px}
+h1 em{font-style:italic;color:var(--ouro-esc)}
+.intro{color:var(--suave);margin-bottom:22px}
+.intro p+p{margin-top:10px}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:22px 20px;margin-bottom:18px}
+.campo{margin-bottom:22px}
+.campo:last-child{margin-bottom:0}
+.campo>label.rot{display:block;font-weight:700;margin-bottom:8px}
+.campo .ajuda{font-size:14px;color:var(--suave);margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;color:var(--marrom);background:#fff;border:1.5px solid var(--linha);border-radius:10px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ouro)}
+.opcoes{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;background:var(--creme);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.op:hover{border-color:var(--linha)}
+.op input{margin-top:5px;accent-color:var(--ouro-esc);width:18px;height:18px;flex:none}
+.op.marcada{background:var(--bege);border-color:var(--ouro)}
+.botoes{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:26px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;background:var(--marrom);color:var(--creme);transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--marrom);border:1.5px solid var(--marrom)}
+.btn.ouro{background:var(--ouro);color:var(--marrom)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.erro{color:#9B2C1F;font-size:14px;margin-top:10px;min-height:20px}
+.alerta{background:var(--marrom);color:var(--creme);border-radius:12px;padding:18px 18px;margin-top:12px}
+.alerta strong{color:#F0CF9E}
+.alerta ul{margin:8px 0 0 18px}
+.frase{background:var(--marrom);color:var(--creme);border-radius:14px;padding:20px;font-family:'Lora',serif;font-style:italic;font-size:19px;margin:18px 0}
+.nota{font-size:14px;color:var(--suave)}
+.lista-check{margin:10px 0 0 20px}
+.lista-check li{margin-bottom:6px}
+.resultado h2{font-family:'Lora',serif;font-size:24px;margin-bottom:10px}
+.ok{display:none;background:var(--bege);border-radius:12px;padding:16px;margin-top:12px}
+footer{text-align:center;font-size:13px;color:var(--suave);padding:20px}
+.salvo{font-size:13px;color:var(--suave)}
+</style>
+</head>
+<body>
+<header><img src="../logo-claro.png" alt="Reprogr(AME-SE)"></header>
+<div class="barra"><span id="progresso"></span></div>
+<main id="app"></main>
+<footer>RM-IA · Reprogr(AME-SE) · Querida Gratidão, por Amanda Moraes</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicação · Consultoria e Mentoria · Amanda Moraes</title>
+<link rel="icon" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../paginas.css">
+</head>
+<body>
+<header><img src="../logo-claro.png" alt="Reprogr(AME-SE)"></header>
+<main>
+  <p class="etapa">Consultoria e mentoria</p>
+  <h1>Quer um direcional <em>mais aprofundado?</em></h1>
+  <div class="intro">
+    <p>O seu Mapa entrega um direcional para você refletir e começar. Se você quiser algo feito pela Amanda, com acesso direto a ela, o caminho é a consultoria ou a mentoria.</p>
+    <p>A Amanda analisa pessoalmente o seu cenário, seja uma mudança de vida, de área ou no seu negócio, e indica qual dos dois faz mais sentido para você.</p>
+  </div>
+
+  <div class="cartao">
+    <h2>Consultoria</h2>
+    <p>Sessões pontuais ou em pacote. A Amanda entende o seu cenário, monta o plano de ação e você executa. Em média R$ 197 por sessão, com condição especial a partir de 5 sessões.</p>
+  </div>
+  <div class="cartao">
+    <h2>Mentoria</h2>
+    <p>Acompanhamento com início, meio e fim, de 6 meses a 1 ano, com um encontro por mês para ver o que evoluiu. R$ 5.000, em até 12 vezes.</p>
+  </div>
+
+  <div class="cartao" id="formBox">
+    <h2>Aplicação prévia</h2>
+    <p class="nota" style="margin-bottom:16px">Depois de receber a sua aplicação, a Amanda entra em contato para uma conversa 1 a 1 e, só então, envia o link de pagamento.</p>
+    <form id="form">
+      <div class="campo"><label class="rot" for="nome">Nome</label><input type="text" id="nome" required></div>
+      <div class="campo"><label class="rot" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" required></div>
+      <div class="campo"><label class="rot" for="email">E-mail</label><input type="email" id="email" required></div>
+      <div class="campo"><label class="rot" for="origem">De onde você veio?</label>
+        <select id="origem"><option>Curso Reprogr(AME-SE)</option><option>Indicação</option><option>Instagram</option><option>Google</option><option>Anúncio</option><option>Outro</option></select></div>
+      <div class="campo"><label class="rot" for="interesse">O que você procura?</label>
+        <select id="interesse"><option>Consultoria</option><option>Mentoria</option><option>Ainda não sei, quero um direcionamento</option></select></div>
+      <div class="campo"><label class="rot" for="mensagem">Conte brevemente por que você quer esse acompanhamento</label>
+        <textarea id="mensagem" placeholder="Uma mudança de vida, no seu negócio ou em outro ponto."></textarea></div>
+      <label class="op" style="margin-bottom:16px"><input type="checkbox" id="consent" required><span class="nota">Autorizo o envio destes dados para a Amanda Moraes entrar em contato comigo.</span></label>
+      <button class="btn" type="submit" id="btn">Enviar a minha aplicação</button>
+      <p class="erro" id="erro"></p>
+    </form>
+  </div>
+  <div class="ok" id="ok"><h2>Aplicação enviada!</h2><p>A Amanda vai entrar em contato com você pelo WhatsApp ou e-mail. Enquanto isso, continue com o passo pequeno do seu Mapa.</p></div>
+</main>
+<footer>Reprogr(AME-SE) · Querida Gratidão, por Amanda Moraes</footer>
+<script>
+const SCRIPT_URL = ""; // mesma URL do Apps Script do quiz
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const d = { tipo: "aplicacao", nome: v("nome"), whatsapp: v("whatsapp"), email: v("email"), origem: v("origem"), interesse: v("interesse"), mensagem: v("mensagem") };
+  const btn = document.getElementById("btn"); btn.disabled = true; btn.textContent = "Enviando...";
+  try {
+    if (SCRIPT_URL) await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("ok").style.display = "block";
+  } catch (err) {
+    document.getElementById("erro").textContent = "Não foi possível enviar. Tente novamente.";
+    btn.disabled = false; btn.textContent = "Enviar a minha aplicação";
+  }
+});
+</script>
+</body>
+</html>
