@@ -4,12 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aplicação · Consultoria e Mentoria · Amanda Moraes</title>
-<link rel="icon" href="../favicon.png">
+<link rel="icon" href="../marca-consultoria/simbolo.png">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../paginas.css">
+<style>
+.hero-cm{padding:34px 20px 30px}
+.hero-cm .simb{width:84px;height:auto;display:block;margin:0 auto 18px}
+.nome-cm{font-family:'Lora',serif;font-size:clamp(30px,7vw,44px);color:var(--creme);line-height:1.1}
+.risco{display:block;width:70px;height:2px;background:var(--ouro);margin:18px auto}
+.areas-cm{font-family:'Lora',serif;color:var(--ouro);font-size:18px}
+.ass-cm{color:var(--creme);opacity:.75;font-size:11px;letter-spacing:.35em;margin-top:22px}
+.logo-card{display:block;width:100%;max-width:340px;border-radius:12px;margin:0 auto 16px}
+</style>
 </head>
 <body>
-<header><img src="../logo-claro.png" alt="Reprogr(AME-SE)"></header>
+<header class="hero-cm">
+  <img src="../marca-consultoria/simbolo-claro.png" alt="" class="simb">
+  <p class="nome-cm">Consultoria e Mentoria</p>
+  <span class="risco"></span>
+  <p class="areas-cm">Vida | Negócio | Ambos</p>
+  <p class="ass-cm">QUERIDA GRATIDÃO</p>
+</header>
 <main>
   <p class="etapa">Consultoria e mentoria</p>
   <h1>Quer um direcional <em>mais aprofundado?</em></h1>
@@ -19,10 +34,12 @@
   </div>
 
   <div class="cartao">
+    <img class="logo-card" src="../marca-consultoria/logo-consultoria.jpg" alt="Consultoria · Querida Gratidão">
     <h2>Consultoria</h2>
     <p>Sessões pontuais ou em pacote. A Amanda entende o seu cenário, monta o plano de ação e você executa. Em média R$ 197 por sessão, em até 12 vezes, com condição especial a partir de 5 sessões.</p>
   </div>
   <div class="cartao">
+    <img class="logo-card" src="../marca-consultoria/logo-mentoria.jpg" alt="Mentoria · Querida Gratidão">
     <h2>Mentoria</h2>
     <p>Acompanhamento com início, meio e fim, de 6 meses a 1 ano, com um encontro por mês para ver o que evoluiu. R$ 5.000, em até 12 vezes.</p>
   </div>
@@ -47,7 +64,7 @@
   </div>
   <div class="ok" id="ok"><h2>Aplicação enviada!</h2><p>A Amanda vai entrar em contato com você pelo WhatsApp ou e-mail. Enquanto isso, continue com o passo pequeno do seu Mapa.</p></div>
 </main>
-<footer>Reprogr(AME-SE) · Querida Gratidão, por Amanda Moraes</footer>
+<footer>Querida Gratidão, por Amanda Moraes</footer>
 <script>
 const SCRIPT_URL = ""; // mesma URL do Apps Script do quiz
 document.getElementById("form").addEventListener("submit", async e => {

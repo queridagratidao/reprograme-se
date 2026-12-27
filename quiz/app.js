@@ -293,6 +293,7 @@ function renderFim() {
       </div>
 
       <div class="cartao" id="aplicar">
+        <img src="../marca-consultoria/simbolo.png" alt="" style="width:64px;display:block;margin:0 auto 12px">
         <h2>Quer um direcional mais aprofundado?</h2>
         <p>O RM-IA foi alimentado com os conhecimentos da Amanda e entrega um direcional para você refletir e começar. Se você quiser que a Amanda olhe o seu caso pessoalmente, aplique para a consultoria ou a mentoria. É uma aplicação prévia: ela entra em contato para uma conversa 1 a 1 e, depois disso, envia o link de pagamento.</p>
         <ul class="lista-check">
@@ -450,6 +451,7 @@ async function montarPDF() {
   const R = analisar();
   const nome = limpar(A.nome);
   const logo = await carregarImagem("../logo-cor.png");
+  const lupa = await carregarImagem("../marca-consultoria/simbolo.png");
 
   const fundo = () => { doc.setFillColor(...COR.creme); doc.rect(0, 0, W, H, "F"); };
   const cabec = () => {
@@ -711,6 +713,16 @@ async function montarPDF() {
   garantir(50);
   sub("Seus próximos passos");
   itens(["Escolha um único foco para os próximos 7 dias.", "Defina o passo pequeno de hoje, com horário e lugar.", "Ajuste o ambiente para facilitar esse passo.", "Registre a prova do dia.", "No fim dos 7 dias, revise sem cobrança: o que repetiu, o que aprendeu e qual é o próximo passo possível."]);
+  if (y > 26) y += 4;
+  garantir(60);
+  if (lupa) { doc.addImage(lupa, "PNG", (W - 18) / 2, y, 18, 18); y += 23; }
+  doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(...COR.marrom);
+  doc.text("Consultoria e Mentoria", W / 2, y, { align: "center" }); y += 5;
+  doc.setDrawColor(...COR.ouro); doc.setLineWidth(0.5); doc.line(W / 2 - 10, y, W / 2 + 10, y); y += 6;
+  doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(...COR.ouroEsc);
+  doc.text("Vida | Negócio | Ambos", W / 2, y, { align: "center" }); y += 6;
+  doc.setFontSize(7.5); doc.setTextColor(...COR.marrom); doc.setCharSpace(1.2);
+  doc.text("QUERIDA GRATIDÃO", W / 2, y, { align: "center" }); doc.setCharSpace(0); y += 9;
   sub("Um direcional mais aprofundado");
   par("Quer que a Amanda olhe o seu caso pessoalmente? Escolha o formato que faz mais sentido:");
   par("Consultoria", { negrito: true, depois: 1 });
