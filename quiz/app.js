@@ -6,6 +6,15 @@ const SCRIPT_URL = ""; // colar aqui a URL do Apps Script publicado
 const LINK_AUDIO = "https://queridagratidao.github.io/reprograme-se/audio/";
 const LINK_APLICAR = "https://queridagratidao.github.io/reprograme-se/aplicar/";
 const CHAVE = "rmia_respostas_v1";
+/* Botões da página final do PDF. Link vazio = o botão não aparece. */
+const LINKS_FINAIS = [
+  ["Acessível Yoga: aulas gravadas", "https://queridagratidao.github.io/acessivel-yoga/"],
+  ["Yogaflix: aulas ao vivo", "https://queridagratidao.github.io/yogaflix/"],
+  ["Instagram @queridagratidaoyoga", "https://www.instagram.com/queridagratidaoyoga/"],
+  ["YouTube: meditação toda semana", ""],
+  ["Canal de transmissão no Instagram", ""],
+  ["Grupo no Telegram", ""]
+];
 
 let A = {};      // respostas
 let tela = 0;
@@ -516,13 +525,13 @@ async function montarPDF() {
   }
   function botao(txt, url) {
     const bw = Math.min(LW, doc.getTextWidth ? 0 : 0) || 120, bh = 12, bx = (W - bw) / 2;
-    if (y > 26) y += 2;
-    garantir(bh + 6);
+    if (y > 26) y += 1;
+    garantir(bh + 4);
     doc.setFillColor(...COR.marrom); doc.roundedRect(bx, y, bw, bh, 6, 6, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...COR.creme);
     doc.text(limpar(txt), W / 2, y + 7.6, { align: "center" });
     doc.link(bx, y, bw, bh, { url });
-    y += bh + 8;
+    y += bh + 5;
   }
 
   /* CAPA */
@@ -711,6 +720,20 @@ async function montarPDF() {
   par("A aplicação é prévia: a Amanda entra em contato para uma conversa 1 a 1 e só depois envia o link de pagamento.", { italico: true, cor: COR.ouroEsc });
   botao("Aplicar para consultoria ou mentoria", LINK_APLICAR);
   caixa("Plano bom não cobra perfeição. Plano bom mostra o próximo passo possível.", "marrom");
+
+  /* GRATIDÃO */
+  novaPagina();
+  titulo("Gratidão");
+  const pn = nome.split(" ")[0];
+  par(`${pn}, fico muito feliz que você chegou até aqui e que já está se preparando para acessar a sua nova identidade. Espero ter contribuído no seu processo de autoconhecimento e desenvolvimento.`);
+  par("Se quiser seguir comigo, tenho os meus cursos de yoga e muitos conteúdos gratuitos: meditação toda semana no YouTube, conteúdos novos no Instagram, conteúdos exclusivos no canal de transmissão do direct e os nossos grupos no Telegram. Está tudo nos botões abaixo, caso você queira continuar nessa jornada comigo, de forma paga e mais aprofundada, ou gratuita.");
+  par("Desejo que a sua jornada de se encontrar, se reprogramar e acessar a sua nova realidade seja linda, mesmo que, talvez, seja desafiadora. Não desista. Lembre da aula em que falamos que, às vezes, o padrão do passado puxa de volta. Perceba quando isso estiver acontecendo e siga o seu caminho.");
+  par("Desejo uma reprogramação maravilhosa para você. Que a sua nova identidade floresça em todas as áreas da sua vida, e que você viva a vida que tanto quer e deseja há tanto tempo.");
+  par("Gratidão pelo seu tempo e pelo seu investimento neste curso. Até a próxima.");
+  y += 2;
+  par("Namastê.", { italico: true, depois: 1 });
+  par("Com carinho, Amanda", { negrito: true });
+  LINKS_FINAIS.filter(l => l[1]).forEach(([t, u]) => botao(t, u));
 
   /* rodapé com número das páginas */
   const total = doc.getNumberOfPages();
