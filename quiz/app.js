@@ -11,7 +11,7 @@ const LINKS_FINAIS = [
   ["Acessível Yoga: aulas gravadas", "https://queridagratidao.github.io/acessivel-yoga/"],
   ["Yogaflix: aulas ao vivo", "https://queridagratidao.github.io/yogaflix/"],
   ["Instagram @queridagratidaoyoga", "https://www.instagram.com/queridagratidaoyoga/"],
-  ["YouTube: meditação toda semana", ""],
+  ["YouTube: meditação toda semana", "https://www.youtube.com/@amandamoraes-j1j"],
   ["Canal de transmissão no Instagram", ""],
   ["Grupo no Telegram", "https://t.me/+dKvCmNxFBRzjNWWl"]
 ];
